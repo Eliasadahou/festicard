@@ -1,4 +1,4 @@
-import { AlignCenter, Lock } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { Logo } from './Logo';
 
 interface Props {
