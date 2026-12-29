@@ -7,7 +7,7 @@ export function appUrl(): string {
   return typeof location !== 'undefined' ? `${location.origin}/` : '';
 }
 
-/** Texte de vœux prêt à copier ou à envoyer. */
+/** Texte de vœux prêt à copier ou à envoyer, avec le lien du site pour que les gens puissent venir créer leur carte. */
 export function shareMessage(state: CardState, withLink = true): string {
   const event = EVENT_INFO[getTemplate(state.templateId).event];
   const parts = [state.title.trim(), state.message.trim()].filter(Boolean);
@@ -15,7 +15,7 @@ export function shareMessage(state: CardState, withLink = true): string {
   const who = [state.signature.trim(), state.sender.trim()].filter(Boolean).join(' ');
   if (who) text += `\n\n${who}`;
   if (!text) text = event.label;
-  if (withLink) text += `\n\nCarte créée avec FestiCard : ${appUrl()}`;
+  if (withLink) text += `\n\n🎁 Crée ta propre carte de vœux gratuitement : ${appUrl()}`;
   return text;
 }
 

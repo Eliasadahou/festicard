@@ -56,7 +56,7 @@ export function ShareDialog({ open, state, onClose }: Props) {
   const onNative = async () => {
     if (!file) return;
     try {
-      const r = await nativeShare(file, shareMessage(state, false));
+      const r = await nativeShare(file, shareMessage(state));
       if (r === 'shared') toast('Carte partagée !');
     } catch {
       toast('Le partage direct a échoué. Télécharge la carte puis partage-la depuis ta galerie.', 'error');
