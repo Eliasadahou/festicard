@@ -1,0 +1,166 @@
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/latin-600.css';
+@import '@fontsource/playfair-display/latin-700.css';
+@import '@fontsource/playfair-display/latin-400-italic.css';
+@import '@fontsource/playfair-display/latin-600-italic.css';
+@import '@fontsource/playfair-display/latin-700-italic.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+@import '@fontsource/dm-sans/latin-700.css';
+@import '@fontsource/great-vibes/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource/cormorant-garamond/latin-600-italic.css';
+@import '@fontsource/cinzel/latin-400.css';
+@import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/dancing-script/latin-600.css';
+@import '@fontsource/dancing-script/latin-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-sapin-950 font-sans text-neige antialiased;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(1200px 700px at 12% -10%, rgba(22, 82, 57, 0.55), transparent 60%),
+    radial-gradient(900px 600px at 100% 10%, rgba(110, 22, 48, 0.4), transparent 60%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(22, 41, 106, 0.45), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(227, 194, 125, 0.4);
+}
+
+:focus-visible {
+  outline: 2px solid #e3c27d;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@layer components {
+  .gold-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(110deg, #f7e6b8 0%, #e3c27d 45%, #c9a45a 100%);
+  }
+  .glass {
+    @apply border border-white/10 bg-white/[0.045] backdrop-blur-xl;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply btn text-sapin-950 shadow-glow;
+    background-image: linear-gradient(120deg, #f7e6b8, #e3c27d 50%, #c9a45a);
+  }
+  .btn-gold:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-neige hover:bg-white/10;
+  }
+  .chip {
+    @apply inline-flex min-h-[40px] items-center rounded-full border border-white/10 bg-white/5 px-4 text-sm text-neige/80 transition-colors hover:bg-white/10;
+  }
+  .chip-active {
+    @apply border-or-500/60 bg-or-500/15 text-or-300;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-[16px] text-neige placeholder:text-neige/35 transition-colors focus:border-or-500/70 focus:bg-white/[0.08] focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-neige/55;
+  }
+  .scroll-x {
+    scrollbar-width: none;
+  }
+  .scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---- Neige CSS légère (transform/opacity uniquement) ---- */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--o, 0.8);
+  }
+  100% {
+    transform: translate3d(var(--dx, 24px), 106vh, 0);
+    opacity: 0.1;
+  }
+}
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.55) 55%, transparent 72%);
+  animation: snowfall var(--d, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.twinkle {
+  animation: twinkle var(--d, 3.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--r, 0deg));
+  }
+}
+.floaty {
+  animation: floaty var(--d, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .snowflake,
+  .twinkle,
+  .floaty {
+    animation: none !important;
+  }
+  .snowflake {
+    display: none;
+  }
+}
+
+/* Safe areas (iPhone) */
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 12px);
+}
+.Nom{text-align: center; font-style: normal; font-size: 15px;}
+a{text-decoration: underline;color: blue;}
